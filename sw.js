@@ -1,0 +1,5 @@
+const CACHE='pdf-homework-v1.0.0';
+const CORE=['./','./index.html','./styles.css','./app.js','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png','./demo.pdf','./vendor/pdf-lib.min.js','./vendor/pdfjs/pdf.mjs','./vendor/pdfjs/pdf.worker.mjs'];
+self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(CORE);await self.skipWaiting();})()));
+self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith('pdf-homework-')&&key!==CACHE)await caches.delete(key);await self.clients.claim();})()));
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;e.respondWith((async()=>{const cache=await caches.open(CACHE);if(e.request.mode==='navigate'){try{let r=await fetch(e.request);if(r.ok)await cache.put(e.request,r.clone());return r;}catch{return (await cache.match(e.request))||(await cache.match('./index.html'));}}const hit=await cache.match(e.request);if(hit)return hit;let r=await fetch(e.request);if(r.ok)await cache.put(e.request,r.clone());return r;})());});

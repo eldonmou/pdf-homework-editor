@@ -1,0 +1,5 @@
+import http from 'node:http'; import {readFile,stat} from 'node:fs/promises'; import path from 'node:path';
+const root=path.resolve('dist'); const port=8080;
+const types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.mjs':'text/javascript','.webmanifest':'application/manifest+json','.svg':'image/svg+xml','.png':'image/png','.pdf':'application/pdf','.bcmap':'application/octet-stream','.pfb':'application/octet-stream','.ttf':'font/ttf'};
+try {await stat(path.join(root,'index.html'));} catch {console.error('Run npm install and npm run build first.');process.exit(1);}
+http.createServer(async(req,res)=>{try{const p=path.resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname)); if(p!==root&&!p.startsWith(root+path.sep)){res.writeHead(403).end();return;} const f=(await stat(p)).isDirectory()?path.join(p,'index.html'):p;res.writeHead(200,{'Content-Type':types[path.extname(f)]||'application/octet-stream'});res.end(await readFile(f));}catch{res.writeHead(404).end('Not found');}}).listen(port,'127.0.0.1',()=>console.log(`Open http://localhost:${port} in Edge or Chrome`));
