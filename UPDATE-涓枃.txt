@@ -1,17 +1,17 @@
-PDF Homework Editor V1.1 更新说明
+PDF Homework Editor V1.2 — 连续滚动更新
 
-升级现有 GitHub 仓库（无需重新创建仓库）：
-1. 将此 ZIP 解压，打开 GitHub 仓库 Code 页面，Add file → Upload files。
-2. 将解压出的 app.js、index.html、sw.js 三个文件直接拖到仓库根目录，Commit changes。
-3. 在 Actions 确认部署成功。网页关闭后联网重新打开（必要时再关闭重开一次），确认标题显示 v1.1，且只有 Save PDF 按钮。
-4. 不要清除网站数据或删除旧应用，避免丢失未导出的本地草稿。先保存旧作业备用。
+本更新基于 V1.1，保留 Save PDF 及原有编辑数据兼容性。
+主要变化：右侧多页连续滚动；左侧页面导航保留，自动更新当前页；跨页编辑、撤销恢复；缩放时保留阅读位置。只渲染当前页及附近页面，减少大型 PDF 的内存占用。
 
-Windows：在新版中使用 Open file 重新打开一份 PDF 的副本，填写后点击 Save PDF（Ctrl+S）。Edge/Chrome 支持本地文件选择器时可授权直接覆盖原文件。拒绝授权则不会覆盖。示例文件、恢复的本地草稿以及旧 .pdfwork 首次保存需要选择保存位置。
+GitHub 更新步骤：
+1. 解压此 ZIP。进入 https://github.com/eldonmou/pdf-homework-editor 的 Code 页面，选择 Add file → Upload files。
+2. 将 app.js、index.html、styles.css、sw.js 四个文件上传到仓库根目录（覆盖同名文件）。不要上传整个 ZIP，也不必上传本说明。保留 scripts、.github、package.json 及其他现有文件。
+3. 点击 Commit changes，然后在 Actions 页面确认自动部署成功（绿色对号）。
+4. 打开 https://eldonmou.github.io/pdf-homework-editor/，确认顶部显示 v1.2。若仍显示 v1.1，联网关闭并重新打开应用，再刷新网页；首次更新可能需要再次打开。请先保存作业，不要直接清除网站数据，避免丢失本地草稿。
 
-iPad：点击 Save PDF 会尝试直接下载同名 PDF，不出现软件自定义的 Share 对话框。系统可能显示下载确认，可能自动给重复文件改名；无法直接覆盖原文件，需在文件 App 中自行替换。如果自动下载未生效，点击页面上的 Download PDF again。
+本地 Windows 源代码更新（可选）：
+用上述四个文件覆盖原软件目录的同名文件，在原目录执行 npm run build，再 npm start。此前安装的组件无需重复下载，除非缺失。
 
-PDF 文件兼容普通阅读器；新增答案以透明图层写入，并附带原 PDF 和编辑数据（标准 PDF 内嵌附件），以便本软件下次恢复编辑。文件可能变大，第三方软件不一定能编辑这些答案，也可能移除附件；请避免在其他 PDF 编辑器中修改后再回本工具继续编辑。旧 .pdfwork 文件仍可打开，但不再生成。
+操作：右侧鼠标滚轮或滚动条可连续浏览；左侧点击 Page N 跳页；下方 Prev/Next 同样可跳页。iPad 用 Pan 模式滑动，Pencil only 开启时也设计为支持手指滚动、手写笔编辑（需真机验证）。
 
-验收：用不重要的 PDF 副本测试打开、文字、手写、保存、外部阅读器检查、重新打开修改和再次保存；最后测试离线。注意直接保存可能覆盖原始作业，建议留一份空白模板备份。
-
-验证状态：JS 语法及 HTML 按钮引用检查通过。当前开发环境无法下载 npm 依赖（DNS EAI_AGAIN），尚未进行真实 PDF 读写、浏览器权限和 iPad 真机测试。
+测试：JavaScript 语法检查通过；在 Chromium 模拟 12 页 PDF 测试通过：滚轮、左侧跳页、跨页文字编辑、撤销恢复、缩放及画布释放。当前环境无法下载真实 PDF.js / PDF-lib 组件，因此实际 PDF 打开/导出、真实 iPad 手写与缓存更新仍需实测。建议用多页 PDF 副本测试再用于正式作业。
